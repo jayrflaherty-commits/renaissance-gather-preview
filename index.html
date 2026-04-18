@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × Renaissance | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Renaissance Digital Marketing · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight Gather produces for EdTech leaders like Renaissance — from district decision-maker journeys to teacher adoption drivers to competitive positioning against NWEA, Curriculum Associates, and more. All within 7 days.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for Renaissance</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING — RENAISSANCE NEXT MESSAGING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Renaissance Next Messaging & Concept Test</h2>
+        <div class="study-tag">New Platform Positioning Validation · n=347 · 4 Messaging Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four positioning concepts for Renaissance Next were evaluated with K–12 district administrators, curriculum coordinators, and instructional coaches. Respondents engaged in adaptive dialogue probing initial reactions to the "See Every Student" platform narrative, AI-trust framing, competitive differentiation vs. NWEA MAP and i-Ready, and willingness to consolidate vendors.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Purchase Consideration</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">57%</div><div class="lbl">Would Consolidate to One Platform</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Concept Scorecard — Messaging Frameworks</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Purchase Consideration Distribution</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Adoption Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Budget constraints</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--mars-red);">53%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Switching costs</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">AI trust / data privacy</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--gold);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Teacher PD required</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--teal);">29%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear ROI timeline</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--violet);">22%</div></div></div>
+      </div>
+    </div>
+
+    <!-- Verbatims -->
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'See Every Student' message lands perfectly. That's what every superintendent says in board meetings but nobody's tech actually delivers on it."<div class="v-meta">— Curriculum Director, K–8 district, 12K students</div></div>
+      <div class="verbatim">"I'm running Star Assessments and i-Ready simultaneously because neither gives me the full picture. If Renaissance Next can actually unify assessment and practice, I'd drop i-Ready tomorrow."<div class="v-meta">— Asst. Superintendent, suburban district</div></div>
+      <div class="verbatim">"The AI framing makes me nervous. Parents in our community are already asking about ChatGPT in schools. I need messaging that says 'teacher-first, AI-assisted' — not 'AI-powered.'"<div class="v-meta">— Principal, Title I elementary school</div></div>
+      <div class="verbatim">"We've been Renaissance customers for 8 years — Star, AR, Freckle. If Renaissance Next bundles everything under one login with unified reporting, the renewal conversation becomes automatic."<div class="v-meta">— Director of Technology, rural district</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Perception & Competitive Landscape</h2>
+        <div class="study-tag">EdTech Assessment Brand Equity · n=489 · 7 Platforms Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">District decision-makers and instructional leaders described their relationships with K–12 assessment and learning platforms through spontaneous association, competitive trade-off scenarios, and projective exercises. Renaissance, NWEA MAP Growth, Curriculum Associates i-Ready, Amplify, Pearson, IXL, and Khan Academy were evaluated across emotional, functional, and trust dimensions.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+37</div><div class="lbl">Renaissance Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+44</div><div class="lbl">NWEA MAP Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">+31</div><div class="lbl">i-Ready Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3.2×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Perceptual Map -->
+      <div class="card">
+        <div class="card-label">Perceptual Map — K–12 Assessment Platforms</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Innovative</div>
+          <div class="pm-label bottom">Traditional</div>
+          <div class="pm-label left">Assessment-Only</div>
+          <div class="pm-label right">Full Ecosystem</div>
+        </div>
+      </div>
+      <!-- Emotional Territory -->
+      <div class="card">
+        <div class="card-label">Emotional Territory Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sentiment Trend -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Brand Sentiment Trend — Quarterly Narrative Shift (Indexed to Q1 2025)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Renaissance is the workhorse. Star Assessments is solid and reliable. But NWEA feels more 'modern' — their reports look better, their dashboards feel fresher. Renaissance needs a design upgrade."<div class="v-meta">— Instructional Coach, Title I middle school</div></div>
+      <div class="verbatim">"If Renaissance were a person, it'd be the veteran teacher who knows everything but doesn't use social media. Trusted, but you wonder if they're keeping up."<div class="v-meta">— Curriculum Coordinator, Projective Exercise</div></div>
+      <div class="verbatim">"i-Ready's diagnostic is strong but the practice is mediocre. Renaissance has Freckle and AR which are great for practice — they just don't talk to each other well enough yet."<div class="v-meta">— District Assessment Director, Competitive Trade-off</div></div>
+      <div class="verbatim">"I trust Renaissance's research more than anyone else in this space. Their 'What Kids Are Reading' report is basically our Bible. That credibility is worth a lot."<div class="v-meta">— Library Media Specialist, Spontaneous Association</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: OCCASION & USAGE MAPPING — EDTECH DECISION JOURNEYS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>District Decision Journey & Usage Mapping</h2>
+        <div class="study-tag">EdTech Demand Space Discovery · n=418 · 1,089 Decision Moments Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent EdTech evaluation, renewal, or expansion decision in dialogue form. Our AI moderator probed on triggers, internal stakeholder dynamics, evaluation criteria, and post-purchase satisfaction — surfacing 11 distinct demand moments across the district procurement cycle, including 3 previously unmapped influence windows.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">11</div><div class="lbl">Decision Moments Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Unmapped Influence Windows</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">4.7</div><div class="lbl">Avg. Stakeholders in Decision</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,089</div><div class="lbl">Decision Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">EdTech Engagement Heatmap — Activity Type × School Calendar Phase</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <!-- Demand Space Chart + Whitespace -->
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Demand Moments by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Summer Slide Panic" — June Decision Window</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">End-of-year data reveals learning gaps, triggering urgent summer program decisions. Districts scramble for solutions between May testing and June board meetings. Renaissance has strong summer products (myON, Freckle) but no coordinated campaign targeting this 3-week window. <strong>Est. 23% incremental ARR opportunity.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "New Superintendent Reset"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">44% of platform switches happen within 18 months of a new superintendent arriving. New leaders want "their" platforms. Renaissance's renewal conversations need a specific new-leadership playbook. <strong>Est. churn reduction of 8–12%.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">📊 "Board Presentation Prep"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">District leaders need "boardroom-ready" data visualizations to justify EdTech spend. 67% say their current platform's reporting isn't presentation-ready. Renaissance could own this moment with exportable board decks. <strong>Est. differentiation impact: +14 NPS points.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Every May we look at Star data and panic about who's falling behind. Then we have about two weeks to find a summer program before the board meeting. If Renaissance pitched me a 'summer acceleration bundle' right then, I'd sign immediately."<div class="v-meta">— Assistant Superintendent, 18K-student district</div></div>
+      <div class="verbatim">"Our new superintendent came from a district that used NWEA. First thing she did was ask why we weren't using MAP. I had to build a case for Renaissance in 48 hours. I wish Renaissance had given me that ammunition proactively."<div class="v-meta">— Director of Assessment, suburban district</div></div>
+      <div class="verbatim">"The data from Star is great for teachers. But when I need to present to the school board, I'm literally screenshotting reports and pasting them into PowerPoint. It's embarrassing."<div class="v-meta">— Superintendent, rural district, 3K students</div></div>
+      <div class="verbatim">"We evaluate EdTech in January but the funding decisions happen in March. Most vendors pitch too early or too late. The ones that time it with our budget cycle win."<div class="v-meta">— Chief Academic Officer, urban district</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: TEACHER & GEN Z EDUCATOR ADOPTION
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Next-Gen Teachers & Early-Career Educator Adoption</h2>
+        <div class="study-tag">Teacher Preference Architecture · n=356 · Educators with 0–8 Years Experience</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews with teachers and instructional coaches in their first decade of teaching — the generation that will drive EdTech adoption decisions for the next 20 years. 3× higher completion rate than traditional educator surveys. Respondents engaged in projective exercises, EdTech brand sorts, and scenario-based classroom simulations comparing Renaissance, NWEA, Nearpod, IXL, and Khan Academy.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">73%</div><div class="lbl">Discover EdTech via Peers</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">46%</div><div class="lbl">Would Choose Free + Easy Over Robust</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">EdTech Discovery Channels — Early-Career Teachers</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Platform Value Drivers — What Matters Most</div>
+        <div class="chart-wrap"><canvas id="c4_values"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Brand Affinity Index — Renaissance Portfolio (Early-Career Teachers)</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Nearpod</span><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--teal);">84</div></div></div>
+          <div class="bar-item"><span class="bar-label">Flocabulary</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:var(--teal);">79</div></div></div>
+          <div class="bar-item"><span class="bar-label">Freckle</span><div class="bar-track"><div class="bar-fill" style="width:71%;background:var(--mars-blue);">71</div></div></div>
+          <div class="bar-item"><span class="bar-label">Accelerated Reader</span><div class="bar-track"><div class="bar-fill" style="width:64%;background:var(--mars-blue);">64</div></div></div>
+          <div class="bar-item"><span class="bar-label">Star Assessments</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--text2);">58</div></div></div>
+          <div class="bar-item"><span class="bar-label">myON</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--text2);">52</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Early-Career Teachers Say About Renaissance</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Data-Rich</span>
+          <span class="seg-tag">Trusted Research</span>
+          <span class="seg-tag">Strong Assessment</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Steep Learning Curve</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Feels Admin-First</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"Nearpod makes me look like a rockstar teacher in front of my students. Star makes me feel like I'm doing data entry for my principal."<div class="v-meta">— 3rd grade teacher, 4 years experience</div></div>
+        <div class="verbatim">"Flocabulary is the only Renaissance product my students actually get excited about. The rest feels like it was designed for the district office, not my classroom."<div class="v-meta">— 7th grade ELA teacher, 2 years experience</div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I found out about Freckle from a teacher on TikTok, not from my district. By the time admin 'approved' it, I'd already been using the free version for six months."<div class="v-meta">— 5th grade teacher, 3 years experience</div></div>
+      <div class="verbatim">"I wish Renaissance would give me one dashboard that shows me everything about each student — Star scores, AR reading level, Freckle progress. Right now I'm logging into three different products."<div class="v-meta">— Instructional Coach, elementary school</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: AI TRUST & DATA PRIVACY IN K–12
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🛡️</div>
+      <div>
+        <h2>AI Trust & Data Privacy in K–12 Decision-Making</h2>
+        <div class="study-tag">Category Strategic Challenge · n=412 · 4 Stakeholder Groups · AI Attitude Segmentation</div>
+      </div>
+    </div>
+    <p class="study-intro">With Renaissance positioning AI as central to its next-generation platform, this study mapped the trust landscape across superintendents, principals, teachers, and parents. Respondents engaged in 20+ minute conversations about AI-related anxieties, data ownership expectations, and the specific proof points required before they'd greenlight AI-driven student recommendations. Four distinct trust archetypes emerged.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Trust Archetypes Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation Length</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">68%</div><div class="lbl">Open to AI If Teacher-Controlled</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">31%</div><div class="lbl">Would Block AI-Powered EdTech</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">AI Trust Level by Stakeholder Group</div>
+        <div class="chart-wrap"><canvas id="c5_trust"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">AI Trust Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🚀 Enthusiastic Adopters (24%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Already using ChatGPT personally. Want AI grading, adaptive pathways, predictive analytics. Will champion internally. Over-index in tech-forward suburban districts.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">✅ Cautious Optimists (44%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">See AI's potential but need teacher control and transparency. Want "AI-assisted" not "AI-driven." Key swing audience. Need case studies and pilot data to commit.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">⚖️ Policy-First Gatekeepers (19%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Won't move without board approval, FERPA assurance, and published AI governance policies. Over-index among superintendents and legal/compliance staff.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🚫 AI Skeptics (13%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Fundamentally uncomfortable with AI making decisions about children. Often triggered by media coverage. Parent-heavy segment. Need human-centered messaging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proof Points Needed -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Proof Points Required Before AI Adoption — Importance vs. Renaissance Delivery Perception</div>
+      <div class="chart-wrap"><canvas id="c5_gaps"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I don't care how smart the AI is — if I can't explain to a parent exactly why their child was placed in a certain learning path, I'm not using it. I need to be able to see the 'why' and override it."<div class="v-meta">— Principal, K–5, Cautious Optimist</div></div>
+      <div class="verbatim">"Renaissance has 30 years of assessment data. If any company can do AI right in education, it's them. But they need to say out loud: 'The teacher decides, the AI suggests.' That one sentence would unlock our board."<div class="v-meta">— Superintendent, 9K-student district, Policy-First</div></div>
+      <div class="verbatim">"My district banned ChatGPT and now you want me to approve AI in a student assessment? I need to see third-party audits, FERPA compliance documentation, and a published AI ethics policy before I'll even have the conversation."<div class="v-meta">— School Board Member, AI Skeptic</div></div>
+      <div class="verbatim">"I used Renaissance's Star Phonics and the adaptive recommendations were exactly what I would have picked for each kid. If that's AI, then I want more of it — I just didn't realize it was AI until someone told me."<div class="v-meta">— Reading Specialist, 6 years experience, Enthusiastic Adopter</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for Renaissance</div>
+    <p class="s-desc">We recommend starting with the AI Trust & Messaging study — it feeds directly into Renaissance Next positioning and digital campaign strategy.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"See Every Student"', 'Concept B\n"AI-Powered Growth"', 'Concept C\n"One Platform"', 'Concept D\n"Teacher Intelligence"'],
+    datasets: [
+      {label:'Appeal', data:[81,63,72,76], backgroundColor:COLORS.blue},
+      {label:'Uniqueness', data:[68,71,58,74], backgroundColor:COLORS.teal},
+      {label:'Credibility', data:[77,49,69,72], backgroundColor:COLORS.gold},
+      {label:'Purchase Consideration', data:[74,44,65,71], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely consider','Probably consider','Might consider','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A "See Every Student"', data:[31,43,17,6,3], backgroundColor:COLORS.blue},
+      {label:'Concept C "One Platform"', data:[22,40,24,10,4], backgroundColor:COLORS.teal},
+      {label:'Concept D "Teacher Intelligence"', data:[26,41,19,9,5], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"Renaissance", x:58, y:38, size:44, color:COLORS.blue},
+  {name:"NWEA MAP", x:44, y:32, size:40, color:COLORS.coral},
+  {name:"i-Ready", x:52, y:45, size:36, color:COLORS.gold},
+  {name:"Amplify", x:62, y:28, size:30, color:COLORS.violet},
+  {name:"IXL", x:40, y:55, size:32, color:COLORS.text2},
+  {name:"Khan Academy", x:68, y:52, size:34, color:COLORS.teal},
+  {name:"Pearson", x:35, y:65, size:36, color:COLORS.text2},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Trust', 'Innovation', 'Ease of Use', 'Data Quality', 'Support', 'Value for Money'],
+    datasets: [
+      {label:"Renaissance", data:[82,61,58,89,74,68], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"NWEA MAP", data:[78,72,71,83,65,62], borderColor:COLORS.coral, backgroundColor:'rgba(255,107,107,0.08)', pointBackgroundColor:COLORS.coral},
+      {label:"i-Ready", data:[71,64,66,76,68,59], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+    datasets: [
+      {label:"Renaissance", data:[100,103,106,109,112], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"NWEA MAP", data:[100,102,105,108,113], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+      {label:"i-Ready", data:[100,99,101,100,98], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Khan Academy", data:[100,104,109,114,119], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:90,max:125,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: OCCASION HEATMAP ═══
+const heatData = {
+  rows: ['Benchmark assessment','Progress monitoring','Practice assignment','PD / training','Vendor evaluation','Budget planning','Board reporting','Parent communication'],
+  cols: ['Aug–Sep','Oct–Nov','Dec–Jan','Feb–Mar','Apr–May','Jun–Jul'],
+  vals: [
+    [88,42,58,38,82,15],
+    [35,72,68,74,78,22],
+    [52,78,65,72,68,28],
+    [82,45,48,42,35,55],
+    [28,32,72,78,24,18],
+    [15,22,45,82,38,28],
+    [42,55,62,68,78,25],
+    [72,58,65,52,85,32],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['Fall benchmark\nwindow','Spring testing\nseason','Progress\nmonitoring cycle','Renewal\ndecision','Budget\nplanning','New leader\ntransition','Summer\nprogram','Board\npresentation'],
+    datasets: [{
+      data: [88,85,74,72,68,57,52,48],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: EARLY-CAREER TEACHERS ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Colleague / Peer','TikTok / Instagram','District Mandate','Conference / PD','Google Search','University Prep','Other'],
+    datasets: [{
+      data: [34,21,18,12,8,5,2],
+      backgroundColor: [COLORS.teal, COLORS.deep, COLORS.blue, COLORS.gold, COLORS.coral, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_values'), {
+  type: 'bar',
+  data: {
+    labels: ['Ease of use','Student engagement','Time savings','Actionable data','Cost (free/low)','Integration','Content quality'],
+    datasets: [
+      {label:'Importance Score', data:[91,87,84,79,76,68,65], backgroundColor:COLORS.teal},
+      {label:'Renaissance Delivery', data:[54,62,58,81,42,47,73], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: AI TRUST ═══
+new Chart(document.getElementById('c5_trust'), {
+  type: 'bar',
+  data: {
+    labels: ['Superintendents','Principals','Teachers','Instructional Coaches','Parents','Board Members'],
+    datasets: [
+      {label:'Trust AI in Assessment', data:[62,58,51,69,34,41], backgroundColor:COLORS.blue},
+      {label:'Trust AI in Instruction', data:[54,52,47,64,28,35], backgroundColor:COLORS.teal},
+      {label:'Trust AI in Student Placement', data:[38,35,29,44,18,22], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c5_gaps'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'FERPA / data privacy assurance', data:[{x:94,y:61}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Teacher override capability', data:[{x:91,y:72}], backgroundColor:COLORS.teal, pointRadius:13},
+      {label:'Explainable AI (show reasoning)', data:[{x:88,y:38}], backgroundColor:COLORS.gold, pointRadius:13},
+      {label:'Third-party audit results', data:[{x:82,y:29}], backgroundColor:COLORS.violet, pointRadius:12},
+      {label:'Pilot program with real results', data:[{x:79,y:44}], backgroundColor:COLORS.blue, pointRadius:11},
+      {label:'Published AI ethics policy', data:[{x:76,y:33}], backgroundColor:COLORS.coral, pointRadius:11},
+      {label:'Parent opt-out option', data:[{x:71,y:52}], backgroundColor:'#8B9DAF', pointRadius:10},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to Stakeholders →',font:{weight:'600'}},min:60,max:100},
+      y:{title:{display:true,text:'Perceived Renaissance Delivery →',font:{weight:'600'}},min:15,max:80}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Delivery ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
